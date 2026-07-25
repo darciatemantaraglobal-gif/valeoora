@@ -1,0 +1,148 @@
+@font-face {
+  font-family: 'CreatoDisplay';
+  src: url('/fonts/CreatoDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CreatoDisplay';
+  src: url('/fonts/CreatoDisplay-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 30 20% 95%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 30 100% 50%;
+    --primary-foreground: 0 0% 2%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 30 20% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 30 5% 55%;
+
+    --accent: 30 100% 50%;
+    --accent-foreground: 0 0% 2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 30 100% 50%;
+
+    --radius: 0.5rem;
+
+    --hero-overlay: 0 0% 0%;
+    --orange: 30 100% 50%;
+    --orange-light: 30 90% 62%;
+    --orange-dark: 25 100% 40%;
+    --charcoal: 0 0% 8%;
+    --warm-gray: 30 5% 40%;
+
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 30 20% 95%;
+    --sidebar-primary: 30 100% 50%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 30 20% 95%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 30 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'CreatoDisplay', sans-serif;
+    font-weight: 500;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'CreatoDisplay', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight;
+    font-family: 'CreatoDisplay', sans-serif;
+    font-weight: 700;
+  }
+
+  .section-heading-italic {
+    @apply italic font-normal text-accent;
+    font-family: 'CreatoDisplay', sans-serif;
+    font-weight: 700;
+  }
+
+  .nav-link {
+    @apply text-sm uppercase tracking-[0.15em] font-medium transition-all duration-300 hover:text-accent;
+  }
+
+  .nav-link-active {
+    @apply text-accent underline underline-offset-4;
+  }
+
+  .btn-book {
+    @apply inline-block px-8 py-3 bg-accent text-accent-foreground uppercase tracking-[0.2em] text-xs font-semibold transition-all duration-300;
+  }
+
+  .btn-book:hover {
+    background-color: hsl(var(--orange-light));
+    box-shadow: 0 0 30px hsl(var(--accent) / 0.3);
+  }
+
+  .gallery-grid {
+    @apply grid grid-cols-2 md:grid-cols-3 gap-1;
+  }
+
+  .gallery-item {
+    @apply overflow-hidden aspect-square relative cursor-pointer;
+  }
+
+  .gallery-item img {
+    @apply w-full h-full object-cover transition-transform duration-700;
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:active img {
+    transform: scale(1.1);
+  }
+
+  .service-card {
+    @apply relative overflow-hidden cursor-pointer;
+  }
+
+  .service-card-overlay {
+    @apply absolute inset-0 flex flex-col items-center justify-end pb-6 md:pb-8 transition-all duration-500;
+    background-color: hsl(var(--charcoal) / 0.5);
+  }
+
+  .service-card:hover .service-card-overlay,
+  .service-card:active .service-card-overlay {
+    background-color: hsl(var(--charcoal) / 0.75);
+  }
+}
