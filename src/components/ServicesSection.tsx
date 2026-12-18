@@ -44,11 +44,11 @@ const ServicesSection = () => {
                   alt={service.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="service-card-overlay rounded-xl">
+                <div className="service-card-overlay rounded-xl bg-gradient-to-t from-charcoal from-25% to-transparent to-60%">
                   <h5 className="font-serif text-lg text-foreground mb-2">
                     {service.title}
                   </h5>
-                  <p className="text-foreground/60 text-xs px-4 text-center leading-relaxed">
+                  <p className="text-foreground/80 text-xs px-4 text-center leading-relaxed">
                     {service.description}
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-accent text-xs uppercase tracking-[0.2em]">

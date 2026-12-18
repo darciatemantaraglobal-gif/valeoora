@@ -11,6 +11,7 @@ import berkuda3 from "@/assets/foto/berkuda-3.webp";
 import berkuda4 from "@/assets/foto/berkuda-4.webp";
 import berkuda6 from "@/assets/foto/berkuda-6.webp";
 import berkuda7 from "@/assets/foto/berkuda-7.webp";
+import cityTour from "@/assets/foto/city-tour.webp";
 import khandamahBaru from "@/assets/foto/khandama.webp";
 import makkah1 from "@/assets/foto/pelataran-makkah-1.webp";
 import makkah2 from "@/assets/foto/pelataran-makkah-2.webp";
@@ -26,8 +27,8 @@ import umrah4 from "@/assets/foto/umrah-4.webp";
 import wedding1 from "@/assets/foto/wedding-1.webp";
 import wedding3 from "@/assets/foto/wedding-3.webp";
 import wedding4 from "@/assets/foto/wedding-4.webp";
-import wedding5 from "@/assets/foto/wedding-5.webp";
-import wedding6 from "@/assets/foto/wedding-6.webp";
+import khandamahPasangan from "@/assets/foto/wedding-5.webp";
+import khandamahMalam from "@/assets/foto/wedding-6.webp";
 
 // Foto lama
 import akad1 from "@/assets/akad-1.webp";
@@ -46,7 +47,6 @@ import pelataran1b from "@/assets/pelataran-1b.webp";
 import pelataran5c from "@/assets/pelataran-5c.webp";
 import pelataran6 from "@/assets/pelataran-6.webp";
 import pelataran7c from "@/assets/pelataran-7c.webp";
-import serviceCityTour from "@/assets/service-city-tour.webp";
 import nabawiPria from "@/assets/service-fashion.webp";
 import serviceKhandama from "@/assets/service-khandama.webp";
 
@@ -122,7 +122,7 @@ export const services: ServiceData[] = [
     longDescription:
       "Nikmati sesi pemotretan outdoor di Jabal Khandamah, Makkah. Pemandangan kota Makkah dari ketinggian menjadi latar sempurna untuk foto yang dramatis dan berkesan.",
     coverImage: serviceKhandama,
-    galleryImages: [khandamahBaru, khandama2, khandama4, khandama6, khandamahMenara],
+    galleryImages: [khandamahBaru, khandama2, khandamahMalam, khandama6, khandamahPasangan, khandama4, khandamahMenara],
     prices: [
       { label: "Single", price: "425 SAR" },
       { label: "Couple", price: "475 SAR" },
@@ -204,7 +204,7 @@ export const services: ServiceData[] = [
     longDescription:
       "Momen akad nikah di Tanah Suci adalah peristiwa yang sangat istimewa. Tim kami berpengalaman mendokumentasikan prosesi sakral ini dengan sentuhan sinematik, menghasilkan foto dan video yang akan menjadi kenangan abadi.",
     coverImage: wedding3,
-    galleryImages: [wedding3, wedding1, wedding5, wedding4, akad1, wedding6],
+    galleryImages: [wedding3, wedding1, wedding4, akad1],
     prices: [{ label: "Full coverage", price: "1,000 SAR" }],
     includes: [
       "Semua file mentahan (foto & video)",
@@ -238,7 +238,7 @@ export const services: ServiceData[] = [
     description: "Dokumentasi perjalanan city tour Makkah, Madinah, Taif, dan Al Ula.",
     longDescription:
       "Dokumentasikan perjalanan city tour Anda di kota-kota suci dan destinasi wisata Arab Saudi. Dari Makkah, Madinah, hingga Taif — setiap momen perjalanan akan diabadikan dengan indah.",
-    coverImage: serviceCityTour,
+    coverImage: cityTour,
     galleryImages: [],
     prices: [
       { label: "CT Makkah / Madinah", price: "300 SAR" },
