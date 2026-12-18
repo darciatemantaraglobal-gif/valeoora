@@ -1,6 +1,7 @@
+import BookingButton from "@/components/BookingButton";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import heroImg from "@/assets/hero-1.jpg";
+import { ChevronDown } from "lucide-react";
+import heroImg from "@/assets/hero-1.webp";
 
 const HeroSection = () => {
   return (
@@ -35,16 +36,9 @@ const HeroSection = () => {
           <p className="text-foreground/60 text-xs md:text-base lg:text-lg max-w-lg mx-auto mb-8 md:mb-10 leading-relaxed px-2 font-serif italic tracking-wide">
             Beyond Perfect Moments
           </p>
-          <motion.a
-            whileTap={{ scale: 0.95 }}
-            href="https://wa.me/6285189186255"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 md:px-8 py-3.5 md:py-4 border border-accent/60 text-accent text-[10px] md:text-xs uppercase tracking-[0.25em] font-semibold rounded-full transition-all duration-500 hover:border-accent hover:bg-accent/10 active:bg-accent/5"
-          >
-            Booking Now
-            <ArrowUpRight size={14} />
-          </motion.a>
+          <BookingButton href="https://wa.me/966563897583" variant="solid" className="inline-flex w-auto gap-4">
+            Booking sekarang
+          </BookingButton>
         </motion.div>
       </div>
 

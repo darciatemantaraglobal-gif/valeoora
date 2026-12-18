@@ -1,36 +1,46 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import galleryBg from "@/assets/gallery-bg.jpeg";
+import Lightbox from "@/components/Lightbox";
+import galleryBg from "@/assets/gallery-bg.webp";
 
 interface GallerySectionProps {
   title: string;
   titleItalic: string;
   subtitle: string;
-  images: string[];
-  heroImage: string;
+  /** 4 foto (kolom tinggi semua) atau 6 foto (kolase). */
+  photos: string[];
   reverse?: boolean;
   backgroundImage?: string;
 }
+
+// HP: foto pertama lebar + 4 kecil. Desktop: tinggi di kiri dan kanan, 4 kecil di tengah.
+const COLLAGE = [
+  "col-span-2 md:col-span-1 md:row-span-2",
+  "",
+  "",
+  "md:col-start-2 md:row-start-2",
+  "md:col-start-3 md:row-start-2",
+  "hidden md:block md:col-start-4 md:row-start-1 md:row-span-2",
+];
 
 const GallerySection = ({
   title,
   titleItalic,
   subtitle,
-  images,
-  heroImage,
+  photos,
   reverse = false,
   backgroundImage = galleryBg,
 }: GallerySectionProps) => {
   const [selectedImg, setSelectedImg] = useState<string | null>(null);
-
-  const allImages = [heroImage, ...images];
+  const tall = photos.length === 4;
 
   return (
     <>
       <section className="relative py-10 md:py-16 xl:py-20 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={backgroundImage} alt="" className="w-full h-full object-cover" />
-          
+          <img loading="lazy" src={backgroundImage} alt="" className="w-full h-full object-cover" />
+          {/* Judul tetap terbaca di atas foto latar */}
+          <div className="absolute inset-x-0 top-0 h-56 md:h-80 bg-gradient-to-b from-white/90 via-white/80 to-transparent" />
         </div>
         <div className="relative z-10 container mx-auto px-5 md:px-6">
           {/* Title */}
@@ -55,94 +65,28 @@ const GallerySection = ({
             transition={{ duration: 0.7 }}
             className="overflow-hidden rounded-lg"
           >
-            {/*
-              Layout: 3 columns — left tall | center 2x2 | right tall
-              On mobile: 2 columns — top hero spans full, then 2-col grid
-            */}
-
-            {/* Desktop */}
-            <div className="hidden md:grid grid-cols-[1fr_1fr_1fr_1fr] grid-rows-2 w-full" style={{ aspectRatio: "16/9" }}>
-              {/* Left tall — spans 2 rows */}
-              <div
-                className="row-span-2 cursor-pointer overflow-hidden"
-                onClick={() => setSelectedImg(allImages[0])}
-              >
-                <img src={allImages[0]} alt={`${title} 1`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-              </div>
-              {/* Center top-left */}
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(allImages[1])}>
-                <img src={allImages[1]} alt={`${title} 2`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-              </div>
-              {/* Center top-right */}
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(allImages[2] || allImages[0])}>
-                <img src={allImages[2] || allImages[0]} alt={`${title} 3`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-              </div>
-              {/* Right tall — spans 2 rows */}
-              <div
-                className="row-span-2 cursor-pointer overflow-hidden"
-                onClick={() => setSelectedImg(allImages[Math.min(allImages.length - 1, 5)])}
-              >
-                <img src={allImages[Math.min(allImages.length - 1, 5)]} alt={`${title} right`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-              </div>
-              {/* Center bottom-left */}
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(allImages[3] || allImages[1])}>
-                <img src={allImages[3] || allImages[1]} alt={`${title} 4`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-              </div>
-              {/* Center bottom-right */}
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(allImages[4] || allImages[2] || allImages[0])}>
-                <img src={allImages[4] || allImages[2] || allImages[0]} alt={`${title} 5`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-              </div>
-            </div>
-
-            {/* Mobile: compact block grid */}
-            <div className="md:hidden grid grid-cols-2 grid-rows-[1.2fr_1fr_1fr] w-full" style={{ aspectRatio: "4/5" }}>
-              {/* Top — spans 2 cols */}
-              <div
-                className="col-span-2 cursor-pointer overflow-hidden"
-                onClick={() => setSelectedImg(heroImage)}
-              >
-                <img src={heroImage} alt={title} className="w-full h-full object-cover" />
-              </div>
-              {/* Middle row */}
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(images[0])}>
-                <img src={images[0]} alt={`${title} 1`} className="w-full h-full object-cover" />
-              </div>
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(images[1] || images[0])}>
-                <img src={images[1] || images[0]} alt={`${title} 2`} className="w-full h-full object-cover" />
-              </div>
-              {/* Bottom row */}
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(images[2] || images[0])}>
-                <img src={images[2] || images[0]} alt={`${title} 3`} className="w-full h-full object-cover" />
-              </div>
-              <div className="cursor-pointer overflow-hidden" onClick={() => setSelectedImg(images[3] || heroImage)}>
-                <img src={images[3] || heroImage} alt={`${title} 4`} className="w-full h-full object-cover" />
-              </div>
+            <div
+              className={`grid w-full grid-cols-2 md:grid-cols-4 md:grid-rows-2 md:aspect-video ${
+                tall ? "grid-rows-2 aspect-[3/4]" : "grid-rows-[1.2fr_1fr_1fr] aspect-[4/5]"
+              }`}
+            >
+              {photos.map((img, i) => (
+                <div key={img} className={`cursor-pointer overflow-hidden ${tall ? "md:row-span-2" : COLLAGE[i]}`} onClick={() => setSelectedImg(img)}>
+                  <img
+                    loading="lazy"
+                    src={img}
+                    alt={`${title} ${titleItalic} ${i + 1}`}
+                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Lightbox */}
       {selectedImg && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl flex items-center justify-center p-4 cursor-pointer"
-          onClick={() => setSelectedImg(null)}
-        >
-          <motion.img
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.3 }}
-            src={selectedImg}
-            alt="Preview"
-            className="max-w-full max-h-[85vh] object-contain rounded-lg"
-          />
-          <span className="absolute top-6 right-6 text-foreground/60 text-xs uppercase tracking-widest">
-            Tap untuk tutup
-          </span>
-        </motion.div>
+        <Lightbox photos={photos} current={selectedImg} title={`${title} ${titleItalic}`} onChange={setSelectedImg} onClose={() => setSelectedImg(null)} />
       )}
     </>
   );

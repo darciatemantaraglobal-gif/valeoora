@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import galleryBgUmroh from "@/assets/gallery-bg-umroh.jpeg";
-import galleryBgBerkuda from "@/assets/gallery-bg-berkuda.jpeg";
-import galleryBgPelataran from "@/assets/gallery-bg-pelataran.jpeg";
+import galleryBgUmroh from "@/assets/gallery-bg-umroh.webp";
+import galleryBgBerkuda from "@/assets/gallery-bg-berkuda.webp";
+import galleryBgPelataran from "@/assets/gallery-bg-pelataran.webp";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -12,10 +12,11 @@ import FAQSection from "@/components/FAQSection";
 import CrewSection from "@/components/CrewSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import { services } from "@/lib/serviceData";
+import { usePageTitle } from "@/hooks/usePageTitle";
+import { homeGalleries } from "@/lib/serviceData";
 
 const Index = () => {
+  usePageTitle();
   const location = useLocation();
 
   useEffect(() => {
@@ -40,8 +41,7 @@ const Index = () => {
         title="Jabal"
         titleItalic="Khandamah"
         subtitle="Pemotretan outdoor di spot ikonik dengan pemandangan eksotis"
-        images={services.find(s => s.slug === "jabal-kuday-khandamah-uhud")!.galleryImages}
-        heroImage={services.find(s => s.slug === "jabal-kuday-khandamah-uhud")!.coverImage}
+        photos={homeGalleries.khandamah}
         backgroundImage={galleryBgUmroh}
       />
 
@@ -49,8 +49,7 @@ const Index = () => {
         title="Foto"
         titleItalic="Pelataran"
         subtitle="Sesi foto eksklusif di pelataran Masjidil Haram & Nabawi"
-        images={services.find(s => s.slug === "pelataran-makkah-nabawi")!.galleryImages}
-        heroImage={services.find(s => s.slug === "pelataran-makkah-nabawi")!.coverImage}
+        photos={homeGalleries.pelataran}
         backgroundImage={galleryBgPelataran}
         reverse
       />
@@ -59,8 +58,7 @@ const Index = () => {
         title="Dokumentasi"
         titleItalic="Berkuda"
         subtitle="Petualangan eksotis di padang pasir Arab Saudi"
-        images={services.find(s => s.slug === "dokumentasi-berkuda")!.galleryImages}
-        heroImage={services.find(s => s.slug === "dokumentasi-berkuda")!.coverImage}
+        photos={homeGalleries.berkuda}
         backgroundImage={galleryBgBerkuda}
       />
 
@@ -70,7 +68,6 @@ const Index = () => {
       <CrewSection />
       <CTASection />
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 };

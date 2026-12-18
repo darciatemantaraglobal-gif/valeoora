@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import julianIlham from "@/assets/crew-julian-ilham.jpg";
-import naufalHuda from "@/assets/crew-naufal-huda.jpg";
-import alpariziSimamora from "@/assets/crew-alparizi-simamora.jpg";
-import fadhilah from "@/assets/crew-fadhilah.jpg";
-import zhaahir from "@/assets/crew-zhaahir.jpg";
-import saidAldi from "@/assets/crew-said-aldi.jpg";
+import julianIlham from "@/assets/crew-julian-ilham.webp";
+import naufalHuda from "@/assets/crew-naufal-huda.webp";
+import alpariziSimamora from "@/assets/crew-alparizi-simamora.webp";
+import fadhilah from "@/assets/crew-fadhilah.webp";
+import zhaahir from "@/assets/crew-zhaahir.webp";
+import saidAldi from "@/assets/crew-said-aldi.webp";
 
 const crew = [
   { name: "Julian Ilham", image: julianIlham },
@@ -45,7 +45,7 @@ const CrewSection = () => {
               className="group text-center"
             >
               <div className="relative overflow-hidden rounded-xl md:rounded-2xl aspect-[3/4] mb-3 md:mb-4">
-                <img
+                <img loading="lazy"
                   src={member.image}
                   alt={member.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

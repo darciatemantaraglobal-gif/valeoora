@@ -2,12 +2,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { services } from "@/lib/serviceData";
-import { MessageCircle } from "lucide-react";
-import hero2 from "@/assets/hero-2.jpg";
+import BookingButton from "@/components/BookingButton";
+import PhotoMosaic from "@/components/PhotoMosaic";
+import Lightbox from "@/components/Lightbox";
+import { services, type ServiceData } from "@/lib/serviceData";
+import { usePageTitle } from "@/hooks/usePageTitle";
+import heroImg from "@/assets/wedding-4.webp";
+
+// Layanan tanpa foto otomatis muncul lagi setelah galleryImages-nya diisi.
+const servicesWithPhotos = services.filter((s) => s.galleryImages.length > 0);
 
 const Portfolio = () => {
-  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  usePageTitle("Portfolio");
+  const [opened, setOpened] = useState<{ service: ServiceData; img: string } | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
@@ -15,7 +22,7 @@ const Portfolio = () => {
 
       {/* Hero */}
       <section className="relative h-[50vh] md:h-[60vh] xl:h-[70vh] overflow-hidden">
-        <img src={hero2} alt="Portfolio" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={heroImg} alt="Portfolio" className="absolute inset-0 w-full h-full object-cover object-[48%_55%]" />
         <div className="absolute inset-0 bg-hero-overlay/60" />
         <div className="relative z-10 flex items-center justify-center h-full">
           <motion.div
@@ -34,7 +41,7 @@ const Portfolio = () => {
       </section>
 
       {/* Portfolio per layanan */}
-      {services.map((service, sectionIdx) => (
+      {servicesWithPhotos.map((service, sectionIdx) => (
         <section
           key={service.slug}
           className={`py-14 md:py-20 xl:py-28 ${sectionIdx % 2 === 0 ? "bg-background" : "bg-secondary"}`}
@@ -55,54 +62,12 @@ const Portfolio = () => {
               <p className="text-muted-foreground text-xs md:text-sm mt-2">{service.description}</p>
             </motion.div>
 
-            {/* Mosaic grid */}
-            {(() => {
-              const photos = service.galleryImages;
-              const count = Math.min(photos.length, 6);
-              const usesSixGrid = count === 6;
-
-              const spanClasses5 = [
-                "col-span-4 row-span-2",
-                "col-span-2 row-span-1",
-                "col-span-2 row-span-1",
-                "col-span-3 row-span-1",
-                "col-span-3 row-span-1",
-              ];
-
-              const spanClasses6 = [
-                "col-span-3 row-span-2",
-                "col-span-3 row-span-1",
-                "col-span-2 row-span-1",
-                "col-span-2 row-span-1",
-                "col-span-2 row-span-1",
-                "col-span-3 row-span-1",
-              ];
-
-              const spanClasses = usesSixGrid ? spanClasses6 : spanClasses5;
-
-              return (
-                <div className="grid grid-cols-6 gap-0 auto-rows-[140px] md:auto-rows-[200px] xl:auto-rows-[280px]">
-                  {photos.slice(0, count).map((img, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 15 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.08, duration: 0.5 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => setLightboxImg(img)}
-                      className={`${spanClasses[i]} overflow-hidden cursor-pointer group`}
-                    >
-                      <img
-                        src={img}
-                        alt={`${service.title} ${i + 1}`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-              );
-            })()}
+            <PhotoMosaic
+              photos={service.galleryImages}
+              title={service.title}
+              onSelect={(img) => setOpened({ service, img })}
+              className="auto-rows-[180px] md:auto-rows-[280px] xl:auto-rows-[400px]"
+            />
 
               {/* Booking Button */}
               <motion.div
@@ -111,17 +76,11 @@ const Portfolio = () => {
                 viewport={{ once: true }}
                 className={`mt-6 ${sectionIdx % 2 !== 0 ? "text-right" : "text-left"}`}
               >
-                <a
-                  href={`https://wa.me/966564616159?text=${encodeURIComponent(
+                <BookingButton href={`https://wa.me/966563897583?text=${encodeURIComponent(
                     `Assalamualaikum, saya tertarik untuk booking sesi *${service.title}*.\n\nMohon info lebih lanjut mengenai ketersediaan jadwal dan detail paketnya. Terima kasih 🙏`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-accent/40 text-accent text-[10px] uppercase tracking-[0.25em] font-medium rounded-full transition-all duration-300 hover:border-accent hover:bg-accent/10"
-                >
-                  <MessageCircle size={13} />
-                  Booking Now
-                </a>
+                  )}`} className="inline-flex w-auto gap-4">
+                  Booking sekarang
+                </BookingButton>
               </motion.div>
           </div>
         </section>
@@ -129,26 +88,14 @@ const Portfolio = () => {
 
       <Footer />
 
-      {/* Lightbox */}
-      {lightboxImg && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl flex items-center justify-center p-4 cursor-pointer"
-          onClick={() => setLightboxImg(null)}
-        >
-          <motion.img
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.3 }}
-            src={lightboxImg}
-            alt="Preview"
-            className="max-w-full max-h-[85vh] object-contain rounded-lg"
-          />
-          <span className="absolute top-6 right-6 text-foreground/60 text-xs uppercase tracking-widest">
-            Tap untuk tutup
-          </span>
-        </motion.div>
+      {opened && (
+        <Lightbox
+          photos={opened.service.galleryImages}
+          current={opened.img}
+          title={opened.service.title}
+          onChange={(img) => setOpened({ service: opened.service, img })}
+          onClose={() => setOpened(null)}
+        />
       )}
     </div>
   );

@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { services } from "@/lib/serviceData";
+import ServiceCover from "@/components/ServiceCover";
+import BundleBanner from "@/components/BundleBanner";
 import { ArrowRight } from "lucide-react";
+
+// Layanan tanpa cover otomatis muncul lagi setelah coverImage-nya diisi di serviceData.
+const servicesWithCover = services.filter((s) => s.coverImage);
 
 const ServicesSection = () => {
   return (
@@ -21,9 +26,11 @@ const ServicesSection = () => {
           </h2>
         </motion.div>
 
+        <BundleBanner className="mb-6 md:mb-8" />
+
         {/* Mobile: horizontal scroll, Desktop: grid */}
         <div className="hidden md:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 xl:gap-6">
-          {services.map((service, i) => (
+          {servicesWithCover.map((service, i) => (
             <motion.div
               key={service.slug}
               initial={{ opacity: 0, y: 30 }}
@@ -32,7 +39,7 @@ const ServicesSection = () => {
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
               <Link to={`/layanan/${service.slug}`} className="service-card block aspect-[2/3] rounded-xl overflow-hidden group">
-                <img
+                <ServiceCover
                   src={service.coverImage}
                   alt={service.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -56,7 +63,7 @@ const ServicesSection = () => {
 
         {/* Mobile: 2-column card grid */}
         <div className="md:hidden grid grid-cols-2 gap-3">
-          {services.map((service, i) => (
+          {servicesWithCover.map((service, i) => (
             <motion.div
               key={service.slug}
               initial={{ opacity: 0, y: 20 }}
@@ -69,14 +76,14 @@ const ServicesSection = () => {
                 className="block rounded-xl overflow-hidden bg-card border border-border/40 active:border-accent/40 transition-all duration-300 group"
               >
                 <div className="aspect-[3/4] overflow-hidden">
-                  <img
+                  <ServiceCover
                     src={service.coverImage}
                     alt={service.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-active:scale-105"
                   />
                 </div>
                 <div className="p-3">
-                  <h5 className="font-serif text-xs text-foreground mb-1 truncate">
+                  <h5 className="font-serif text-xs text-foreground mb-1">
                     {service.title}
                   </h5>
                   <p className="text-muted-foreground text-[10px] leading-snug line-clamp-2">

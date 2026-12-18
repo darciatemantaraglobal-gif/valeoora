@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "Apakah ada diskon?",
-    a: "Ya! Dapatkan diskon 10% jika mengambil full paket. Hubungi kami untuk informasi lebih lanjut.",
+    a: "Ya! Hemat 100 SAR untuk paket bundling 3 lokasi: Pelataran Makkah, Pelataran Madinah, dan Jabal Khandamah. Hubungi kami untuk informasi lebih lanjut.",
   },
 ];
 

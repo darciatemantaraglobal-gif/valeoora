@@ -1,33 +1,33 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
-import { ArrowLeft, ArrowUpRight, Check, MessageCircle, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { ArrowLeft, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BookingButton from "@/components/BookingButton";
+import PhotoMosaic from "@/components/PhotoMosaic";
+import Lightbox from "@/components/Lightbox";
+import BundleBanner from "@/components/BundleBanner";
+import { bundle } from "@/lib/bundle";
 import { getServiceBySlug } from "@/lib/serviceData";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import NotFound from "./NotFound";
 
 const ServiceDetail = () => {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const service = slug ? getServiceBySlug(slug) : undefined;
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
 
+  usePageTitle(service?.title ?? "Halaman tidak ditemukan");
+
   if (!service) return <NotFound />;
 
+  // Cover sudah tampil di atas, jadi tidak diulang di galeri.
+  const photos = service.galleryImages.filter((img) => img !== service.coverImage);
   const waText = encodeURIComponent(
     `Assalamualaikum, saya tertarik untuk booking sesi *${service.title}*.\n\nMohon info lebih lanjut mengenai ketersediaan jadwal dan detail paketnya. Terima kasih 🙏`
   );
-
-  // Layout pattern for 5 images: mosaic style
-  const layoutClasses = [
-    "col-span-2 row-span-2 aspect-[4/5]",   // big left
-    "col-span-1 aspect-square",               // top right small
-    "col-span-1 aspect-square",               // mid right small
-    "col-span-1 aspect-[3/4]",                // bottom left tall
-    "col-span-1 aspect-[4/3]",                // bottom right wide
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -35,15 +35,21 @@ const ServiceDetail = () => {
 
       {/* Hero Cover */}
       <section className="relative h-[60vh] md:h-[70vh] overflow-hidden">
-        <motion.img
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          src={service.coverImage}
-          alt={service.title}
-          className="w-full h-full object-cover"
-        />
+        {service.coverImage ? (
+          <motion.img
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            src={service.coverImage}
+            alt={service.title}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-accent/10" />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        {/* Supaya menu tetap terbaca di atas foto yang terang */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/90 via-background/60 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 container mx-auto px-6 pb-10 md:pb-16">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
             <button
@@ -76,32 +82,13 @@ const ServiceDetail = () => {
               </motion.p>
 
               {/* Gallery Mosaic */}
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
-                {service.galleryImages.slice(0, 5).map((img, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.08, duration: 0.5 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => setLightboxImg(img)}
-                    className={`overflow-hidden rounded-xl cursor-pointer group ${
-                      i === 0
-                        ? "col-span-2 aspect-[16/10] md:col-span-2 md:row-span-2 md:aspect-[4/5]"
-                        : i <= 2
-                        ? "aspect-[3/4]"
-                        : "aspect-[3/4] md:aspect-[3/4]"
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt={`${service.title} - ${i + 1}`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </motion.div>
-                ))}
-              </div>
+              <PhotoMosaic
+                photos={photos}
+                title={service.title}
+                onSelect={setLightboxImg}
+                className="gap-2 md:gap-3 auto-rows-[160px] md:auto-rows-[260px]"
+                itemClassName="rounded-xl"
+              />
             </div>
 
             {/* Right: Pricing Sidebar */}
@@ -153,18 +140,12 @@ const ServiceDetail = () => {
                     </ul>
                   </div>
 
-                  <motion.a
-                    whileTap={{ scale: 0.95 }}
-                    href={`https://wa.me/6285189186255?text=${waText}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-accent text-accent-foreground text-xs uppercase tracking-[0.25em] font-semibold rounded-full transition-all duration-500 hover:shadow-[0_0_30px_hsl(var(--accent)/0.3)]"
-                  >
-                    <MessageCircle size={14} />
-                    Booking Sekarang
-                  </motion.a>
+                  <BookingButton href={`https://wa.me/966563897583?text=${waText}`} variant="solid" className="mt-6">
+                    Booking sekarang
+                  </BookingButton>
                 </div>
 
+                {bundle.slugs.includes(service.slug) && <BundleBanner />}
               </div>
             </motion.div>
           </div>
@@ -173,30 +154,9 @@ const ServiceDetail = () => {
 
       <Footer />
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxImg && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setLightboxImg(null)}
-          >
-            <motion.img
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.3 }}
-              src={lightboxImg}
-              alt="Preview"
-              className="max-w-full max-h-[85vh] object-contain rounded-lg"
-            />
-            <button className="absolute top-6 right-6 text-foreground/60 hover:text-foreground transition-colors">
-              <X size={24} />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {lightboxImg && (
+        <Lightbox photos={photos} current={lightboxImg} title={service.title} onChange={setLightboxImg} onClose={() => setLightboxImg(null)} />
+      )}
     </div>
   );
 };

@@ -18,7 +18,7 @@ const Footer = () => {
               <p>valeooraksa@gmail.com</p>
               <p>Makkah, Madinah, Al Ula</p>
               <a
-                href="https://wa.me/6285189186255"
+                href="https://wa.me/966563897583"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-accent hover:text-accent/80 transition-colors"

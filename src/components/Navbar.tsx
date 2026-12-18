@@ -1,6 +1,7 @@
+import BookingButton from "@/components/BookingButton";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
@@ -101,15 +102,9 @@ const Navbar = () => {
               })}
             </div>
 
-            <a
-              href="https://wa.me/6285189186255"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-6 group flex items-center gap-1.5 px-5 py-2 border border-accent/30 rounded-full text-[10px] uppercase tracking-[0.25em] font-semibold text-accent transition-all duration-500 hover:bg-accent hover:text-accent-foreground hover:border-accent hover:shadow-[0_0_20px_hsl(var(--accent)/0.25)]"
-            >
+            <BookingButton href="https://wa.me/966563897583" size="sm" className="ml-6 w-auto gap-3">
               Booking
-              <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            </BookingButton>
           </div>
 
           {/* Mobile Toggle */}
@@ -141,7 +136,7 @@ const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-40 bg-background/98 backdrop-blur-2xl flex flex-col"
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-2xl flex flex-col"
           >
             <div className="flex-1 flex flex-col items-start justify-center px-10 gap-2">
               {navItems.map((item, i) => {
@@ -176,16 +171,9 @@ const Navbar = () => {
                 <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Hubungi kami</span>
                 <span className="font-sans text-sm text-foreground">valeooraksa@gmail.com</span>
               </div>
-              <a
-                href="https://wa.me/6285189186255"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground text-[10px] uppercase tracking-[0.25em] font-semibold rounded-full transition-shadow duration-300 hover:shadow-[0_0_20px_hsl(var(--accent)/0.3)]"
-              >
+              <BookingButton href="https://wa.me/966563897583" variant="solid" onClick={() => setMenuOpen(false)} className="w-auto gap-4">
                 Booking
-                <ArrowUpRight size={12} />
-              </a>
+              </BookingButton>
             </motion.div>
           </motion.div>
         )}

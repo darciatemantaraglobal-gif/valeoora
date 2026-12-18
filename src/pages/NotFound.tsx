@@ -1,22 +1,32 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+  usePageTitle("Halaman tidak ditemukan");
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
+    <div className="min-h-screen bg-background flex flex-col">
+      <Navbar />
+      <main className="flex-1 flex items-center justify-center px-5 py-32 text-center">
+        <div>
+          <span className="text-[10px] uppercase tracking-[0.3em] text-accent font-medium">404</span>
+          <h1 className="section-heading text-foreground mt-3 text-3xl md:text-5xl lg:text-6xl">
+            Halaman tidak <span className="section-heading-italic">ditemukan</span>
+          </h1>
+          <p className="text-muted-foreground text-sm mt-4 mb-8 max-w-sm mx-auto leading-relaxed">
+            Link yang Anda buka salah atau halamannya sudah dipindah.
+          </p>
+          <Link
+            to="/"
+            className="inline-flex items-center rounded-full bg-accent px-6 py-3 text-[13px] font-semibold text-accent-foreground transition-shadow duration-300 hover:shadow-[0_8px_30px_hsl(var(--accent)/0.35)]"
+          >
+            Kembali ke homepage
+          </Link>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 };

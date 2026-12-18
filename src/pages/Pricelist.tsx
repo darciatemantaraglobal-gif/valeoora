@@ -1,7 +1,11 @@
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { MapPin, Camera, Car, Heart, Sparkles, ArrowUpRight, MessageCircle } from "lucide-react";
+import BookingButton from "@/components/BookingButton";
+import { usePageTitle } from "@/hooks/usePageTitle";
+import { bundle } from "@/lib/bundle";
+import { services } from "@/lib/serviceData";
+import { MapPin, Camera, Car, Heart, Sparkles } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -60,20 +64,68 @@ const PriceCard = ({ icon, location, items, excludes, index, accent }: PriceCard
           </ul>
         </div>
       )}
-      <motion.a
-        whileTap={{ scale: 0.95 }}
-        href={`https://wa.me/6285189186255?text=${waText}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-4 md:mt-5 w-full flex items-center justify-center gap-2 px-4 py-2.5 md:py-3 bg-accent text-accent-foreground text-[9px] md:text-xs uppercase tracking-[0.2em] font-semibold rounded-full transition-all duration-500 hover:shadow-[0_0_25px_hsl(var(--accent)/0.3)] active:shadow-[0_0_15px_hsl(var(--accent)/0.2)]"
-      >
-        <MessageCircle size={13} />
-        Booking Sekarang
-      </motion.a>
+      <BookingButton href={`https://wa.me/966563897583?text=${waText}`} className="mt-5 md:mt-6">
+        Booking sekarang
+      </BookingButton>
     </motion.div>
   );
 };
+
+// Harga lokasi foto diambil dari serviceData supaya selalu sama dengan halaman layanannya.
+const LOCATION_SLUGS = ["pelataran-makkah", "pelataran-madinah", "jabal-khandamah", "jabal-uhud"];
+const locationServices = services.filter((s) => LOCATION_SLUGS.includes(s.slug));
+
+const BundleCard = () => {
+  const waText = encodeURIComponent(
+    `Assalamualaikum, saya tertarik untuk booking *${bundle.title}* (${bundle.locations.join(" + ")}).\n\nMohon info lebih lanjut mengenai ketersediaan jadwal dan detail paketnya. Terima kasih 🙏`
+  );
+
+  return (
+    <motion.div
+      custom={0}
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="max-w-4xl xl:max-w-6xl mx-auto mb-4 md:mb-5 xl:mb-6 rounded-2xl border border-accent/40 bg-accent/5 p-5 md:p-8 grid md:grid-cols-2 gap-6 md:gap-12 md:items-center"
+    >
+      <div>
+        <span className="inline-block rounded-full bg-accent text-accent-foreground px-3 py-1 text-xs font-semibold">
+          {bundle.saving}
+        </span>
+        <h2 className="font-serif text-2xl md:text-3xl text-foreground mt-4">{bundle.title}</h2>
+        <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+          {bundle.locations.map((loc) => (
+            <li key={loc} className="flex items-center gap-2">
+              <MapPin size={14} className="text-accent shrink-0" />
+              {loc}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs text-muted-foreground">Belum termasuk taxi ke Khandamah dan peralatan piknik (optional).</p>
+      </div>
+      <div>
+        <div className="space-y-4">
+          {bundle.prices.map((item) => (
+            <div key={item.label} className="flex items-baseline justify-between gap-4">
+              <span className="text-sm text-muted-foreground">{item.label}</span>
+              <span className="flex items-baseline gap-3 whitespace-nowrap">
+                <s className="text-xs md:text-sm text-muted-foreground">{item.normal}</s>
+                <span className="font-serif text-xl md:text-2xl text-foreground">{item.price}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+        <BookingButton href={`https://wa.me/966563897583?text=${waText}`} variant="solid" className="mt-6">
+          Booking bundling
+        </BookingButton>
+      </div>
+    </motion.div>
+  );
+};
+
 const Pricelist = () => {
+  usePageTitle("Pricelist");
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -108,15 +160,17 @@ const Pricelist = () => {
 
       <section className="pb-16 md:pb-24 xl:pb-32">
         <div className="container mx-auto px-5 md:px-6">
+          <BundleCard />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 xl:gap-6 mb-10 md:mb-16 max-w-4xl xl:max-w-6xl mx-auto">
-            <PriceCard index={0} icon={<MapPin size={16} />} location="Pelataran Makkah / Nabawi" items={[{ label: "Single", price: "465 SAR" }, { label: "Couple", price: "515 SAR" }, { label: "Tambahan orang", price: "+50 SAR/orang" }]} excludes={["Peralatan piknik (karpet, teh, cangkir) +100 SAR optional"]} />
-            <PriceCard index={1} icon={<MapPin size={16} />} location="Jabal Kuday / Khandamah / Uhud" items={[{ label: "Single", price: "515 SAR" }, { label: "Couple", price: "565 SAR" }, { label: "Tambahan orang", price: "+50 SAR/orang" }]} excludes={["Peralatan piknik (karpet, teh, cangkir) +100 SAR optional", "Taxi ke Kuday / Khandamah / Uhud"]} />
-            <PriceCard index={2} icon={<Camera size={16} />} location="Dokumentasi Tour Al Ula" items={[{ label: "Private / Group", price: "1,000 SAR" }]} accent />
-            <PriceCard index={3} icon={<Sparkles size={16} />} location="Dokumentasi Umroh" items={[{ label: "Private", price: "375 SAR" }, { label: "Group", price: "400 SAR" }]} />
-            <PriceCard index={4} icon={<Camera size={16} />} location="Dokumentasi Berkuda" items={[{ label: "Private", price: "475 SAR" }, { label: "Group", price: "600 SAR" }]} />
-            <PriceCard index={5} icon={<Heart size={16} />} location="Akad Nikah" items={[{ label: "Full coverage", price: "1,000 SAR" }]} accent />
-            <PriceCard index={6} icon={<Car size={16} />} location="City Tour Makkah / Madinah" items={[{ label: "Full trip", price: "300 SAR" }]} />
-            <PriceCard index={7} icon={<Car size={16} />} location="City Tour Taif" items={[{ label: "Full trip", price: "400 SAR" }]} />
+            {locationServices.map((s, i) => (
+              <PriceCard key={s.slug} index={i} icon={<MapPin size={16} />} location={s.title} items={s.prices} excludes={s.excludes} />
+            ))}
+            <PriceCard index={4} icon={<Camera size={16} />} location="Dokumentasi Tour Al Ula" items={[{ label: "Private / Group", price: "1,000 SAR" }]} accent />
+            <PriceCard index={5} icon={<Sparkles size={16} />} location="Dokumentasi Umroh" items={[{ label: "Private", price: "375 SAR" }, { label: "Group", price: "400 SAR" }]} />
+            <PriceCard index={6} icon={<Camera size={16} />} location="Dokumentasi Berkuda" items={[{ label: "Private", price: "475 SAR" }, { label: "Group", price: "600 SAR" }]} />
+            <PriceCard index={7} icon={<Heart size={16} />} location="Akad Nikah" items={[{ label: "Full coverage", price: "1,000 SAR" }]} accent />
+            <PriceCard index={8} icon={<Car size={16} />} location="City Tour Makkah / Madinah" items={[{ label: "Full trip", price: "300 SAR" }]} />
+            <PriceCard index={9} icon={<Car size={16} />} location="City Tour Taif" items={[{ label: "Full trip", price: "400 SAR" }]} />
           </div>
 
           {/* What you get */}
@@ -132,7 +186,7 @@ const Pricelist = () => {
               <li className="flex items-start gap-2"><span className="text-accent">✓</span> 50 foto edit (bisa pilih sendiri)</li>
               <li className="flex items-start gap-2"><span className="text-accent">✓</span> 1 video cinematic (30 detik - 1 menit)</li>
               <li className="flex items-start gap-2"><span className="text-accent">✓</span> Revisi maks. 2x minor (ganti lagu, potong klip, urutan klip)</li>
-              <li className="flex items-start gap-2"><span className="text-accent">✓</span> Diskon 10% untuk full paket</li>
+              <li className="flex items-start gap-2"><span className="text-accent">✓</span> Hemat 100 SAR untuk paket bundling 3 lokasi</li>
             </ul>
           </motion.div>
         </div>
@@ -148,15 +202,9 @@ const Pricelist = () => {
             <p className="text-muted-foreground text-sm mb-8 max-w-sm mx-auto">
               Hubungi kami via WhatsApp untuk reservasi dan informasi lebih lanjut.
             </p>
-            <a
-              href="https://wa.me/6285189186255"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-accent text-accent-foreground text-xs uppercase tracking-[0.25em] font-semibold rounded-full transition-all duration-500 hover:shadow-[0_0_30px_hsl(var(--accent)/0.3)]"
-            >
+            <BookingButton href="https://wa.me/966563897583" variant="solid" className="inline-flex w-auto gap-4">
               Booking via WhatsApp
-              <ArrowUpRight size={14} />
-            </a>
+            </BookingButton>
           </motion.div>
         </div>
       </section>

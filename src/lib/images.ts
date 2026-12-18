@@ -1,15 +1,15 @@
-import fashion1 from "@/assets/fashion-1.jpg";
-import fashion2 from "@/assets/fashion-2.jpg";
-import fashion3 from "@/assets/fashion-3.jpg";
-import fashion4 from "@/assets/fashion-4.jpg";
-import portrait1 from "@/assets/portrait-1.jpg";
-import portrait2 from "@/assets/portrait-2.jpg";
-import portrait3 from "@/assets/portrait-3.jpg";
-import couple1 from "@/assets/couple-1.jpg";
-import couple3 from "@/assets/couple-3.jpg";
-import graduation1 from "@/assets/graduation-1.jpg";
-import travel1 from "@/assets/travel-1.jpg";
-import hero2 from "@/assets/hero-2.jpg";
+import fashion1 from "@/assets/fashion-1.webp";
+import fashion2 from "@/assets/fashion-2.webp";
+import fashion3 from "@/assets/fashion-3.webp";
+import fashion4 from "@/assets/fashion-4.webp";
+import portrait1 from "@/assets/portrait-1.webp";
+import portrait2 from "@/assets/portrait-2.webp";
+import portrait3 from "@/assets/portrait-3.webp";
+import couple1 from "@/assets/couple-1.webp";
+import couple3 from "@/assets/couple-3.webp";
+import graduation1 from "@/assets/graduation-1.webp";
+import travel1 from "@/assets/travel-1.webp";
+import hero2 from "@/assets/hero-2.webp";
 
 export const fashionImages = [fashion1, fashion2, fashion3, fashion4];
 export const portraitImages = [portrait1, portrait2, portrait3];
